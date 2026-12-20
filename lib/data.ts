@@ -20,9 +20,8 @@ import {
 export const profile = {
   initials: "TD",
   name: "TEJASVI DARAK",
-  role: "Aspiring Data Engineer",
+  role: "Data Analyst",
   location: "Hyderabad, India",
-  availability: "OPEN TO OPPORTUNITIES",
   linkedin: "https://www.linkedin.com/in/tejasvidarak",
   github: "https://github.com/tejudarak09",
   email: "tejudarak002@gmail.com",
@@ -45,11 +44,10 @@ export const navItems: NavItem[] = [
 ];
 
 export const hero = {
-  label: "DATA ENGINEERING PORTFOLIO",
-  heading: "Building Reliable Data Pipelines",
+  label: "DATA ANALYTICS PORTFOLIO",
+  heading: "Turning Data Into Business Decisions",
   description:
-    "Computer Science graduate focused on data engineering, ETL pipelines, cloud data platforms, data transformation, and analytics-ready data solutions.",
-  statusBadge: "OPEN TO DATA ENGINEERING OPPORTUNITIES",
+    "Computer Science graduate focused on SQL, Python, Power BI, Tableau and Excel — dashboards, business insights and customer analytics.",
 };
 
 export interface MetricCard {
@@ -65,9 +63,9 @@ export interface MetricCard {
 /* Portfolio highlights — NOT employment or business-impact claims. */
 export const metricCards: MetricCard[] = [
   {
-    title: "FEATURED PIPELINE",
-    value: "01",
-    description: "End-to-end data engineering project",
+    title: "MARKETING ROI",
+    value: "7.04x",
+    description: "Instagram marginal return identified",
     badge: "Flagship",
     badgeTone: "gold",
     icon: GitBranch,
@@ -75,26 +73,26 @@ export const metricCards: MetricCard[] = [
   },
   {
     title: "CORE TECHNOLOGIES",
-    value: "Python + SQL",
-    description: "Data processing and transformation",
+    value: "SQL + Python",
+    description: "Analysis, cleaning and modelling",
     badge: "Stack",
     badgeTone: "green",
     icon: Code2,
     seed: 21,
   },
   {
-    title: "CLOUD PLATFORMS",
-    value: "AWS + Azure",
-    description: "Cloud data solutions",
-    badge: "Cloud",
+    title: "BI & VISUALIZATION",
+    value: "Power BI + Tableau",
+    description: "Dashboards stakeholders can act on",
+    badge: "BI Tools",
     badgeTone: "orange",
     icon: Cloud,
     seed: 42,
   },
   {
-    title: "FEATURED PROJECTS",
-    value: "04",
-    description: "Data engineering and analytics",
+    title: "ANALYTICS PROJECTS",
+    value: "07",
+    description: "Marketing, sales, customer, HR and risk",
     badge: "Built",
     badgeTone: "green",
     icon: Layers,
@@ -103,10 +101,10 @@ export const metricCards: MetricCard[] = [
 ];
 
 export const secondaryStats = [
-  { label: "DATA PIPELINES", value: "02" },
-  { label: "CLOUD PROJECTS", value: "02" },
-  { label: "ANALYTICS PROJECTS", value: "02" },
-  { label: "GITHUB REPOSITORIES", value: "04" },
+  { label: "TRANSACTIONS ANALYSED", value: "1.07M" },
+  { label: "MARKETING CHANNELS MODELLED", value: "07" },
+  { label: "ANALYTICS PROJECTS", value: "07" },
+  { label: "LIVE DASHBOARDS", value: "01" },
 ];
 
 export const education = {
@@ -125,32 +123,25 @@ export interface JourneyEntry {
 
 export const journeyEntries: JourneyEntry[] = [
   {
-    title: "E-Commerce End-to-End Data Engineering Pipeline",
-    description:
-      "Ingested 50,000 retail orders into PostgreSQL, orchestrated ELT with Airflow into star-schema fact and dimension tables, with 38 automated data-quality checks.",
-    tags: ["Python", "SQL", "Airflow", "PostgreSQL"],
-    year: "2023",
-  },
-  {
-    title: "Real-Time Financial Transactions Pipeline",
-    description:
-      "Streamed financial events through Kafka and PySpark Structured Streaming with rule-based fraud detection, reconciled exactly once into a partitioned S3 lake.",
-    tags: ["Python", "Kafka", "PySpark", "AWS S3"],
-    year: "2023",
-  },
-  {
     title: "Retail Business Intelligence & Profitability Analysis",
     description:
-      "In development — retail sales analysis with SQL and interactive Power BI dashboards for revenue and profitability patterns.",
+      "Built a star-schema retail model in SQLite with 11 proven SQL KPI queries and a 17-measure DAX library — $2.30M sales at a 12.47% margin, and proof that discounts above 20% destroy $135K of profit.",
     tags: ["SQL", "Power BI", "DAX", "Excel"],
     year: "2024",
   },
   {
     title: "Customer Retention & Marketing Campaign Analytics",
     description:
-      "In development — customer EDA with Python and Pandas, RFM segmentation and cohort analysis in Power BI.",
+      "Segmented 2,237 customers with RFM and recency bands in Python and SQL — Champions and Loyal customers drive 88.64% of spend, and campaign response falls from 23.93% for active customers to 5.58% for dormant ones.",
     tags: ["Python", "SQL", "Power BI", "Pandas"],
     year: "2025",
+  },
+  {
+    title: "Marketing ROI, Sales Forecasting, HR Attrition & Credit Risk",
+    description:
+      "Four end-to-end analytics builds: marketing spend optimization across 209 weeks and 7 channels, sales forecasting over 1.07M transactions at 3.90% MAPE, and HR attrition and credit-risk models with ROC-AUC around 0.80 — each cross-checked in SQL with limitations stated openly.",
+    tags: ["SQL", "Python", "Power BI", "Statistical Analysis"],
+    year: "Dec 2026",
   },
 ];
 
@@ -161,49 +152,54 @@ export interface SkillCategory {
 
 /* Skill groupings synced to Teju's CV. */
 export const skillCategories: SkillCategory[] = [
-  { title: "PROGRAMMING LANGUAGES", skills: ["Python", "SQL", "Java"] },
+  {
+    title: "CORE ANALYSIS",
+    skills: [
+      "SQL",
+      "Python",
+      "Data Cleaning",
+      "Exploratory Data Analysis",
+      "Statistical Analysis",
+    ],
+  },
   {
     title: "PYTHON LIBRARIES",
     skills: ["Pandas", "NumPy", "Matplotlib", "Seaborn"],
   },
   {
-    title: "DATA ENGINEERING",
-    skills: [
-      "ETL/ELT",
-      "Data Pipelines",
-      "Data Cleaning",
-      "Data Validation",
-    ],
-  },
-  {
-    title: "BIG DATA & CLOUD",
-    skills: [
-      "Apache Spark (PySpark)",
-      "Azure Databricks",
-      "Microsoft Fabric",
-      "AWS (S3)",
-    ],
-  },
-  { title: "DATABASES", skills: ["MySQL", "PostgreSQL"] },
-  {
     title: "BI & VISUALIZATION",
     skills: [
       "Power BI",
+      "Tableau",
+      "Microsoft Excel",
+      "Data Visualization",
+      "Business Intelligence",
       "DAX",
       "Power Query",
-      "Tableau",
-      "Amazon QuickSight",
-      "Excel",
+    ],
+  },
+  { title: "DATABASES", skills: ["MySQL", "PostgreSQL", "SQLite"] },
+  {
+    title: "ANALYTICS METHODS",
+    skills: [
+      "RFM Segmentation",
+      "Cohort Analysis",
+      "Regression Analysis",
+      "Forecasting",
+      "A/B Testing",
+      "KPI Reporting",
     ],
   },
   {
-    title: "DATA CONCEPTS",
+    title: "ALSO BUILT WITH",
     skills: [
-      "Data Modeling",
-      "Data Warehousing",
-      "SQL Joins",
-      "Aggregations",
-      "Data Quality",
+      "ETL/ELT",
+      "Apache Airflow",
+      "Apache Kafka",
+      "PySpark",
+      "dbt",
+      "AWS (S3)",
+      "Java",
     ],
   },
 ];
@@ -235,14 +231,164 @@ export interface Project {
   link?: string;
   /** Label for the link button. Defaults to "GitHub". */
   linkLabel?: string;
-  /** Full case study for completed builds. Omitted for in-development work. */
+  /** Full case study for completed builds. */
   caseStudy?: CaseStudy;
-  /** When true: amber IN DEVELOPMENT badge, scope bullets instead of results, no detail view or links. */
-  inDevelopment?: boolean;
-  scopeBullets?: string[];
 }
 
 export const projects: Project[] = [
+  {
+    id: "marketing-roi",
+    title: "Marketing Campaign ROI & Spend Optimization",
+    category: "Marketing Analytics · Dec 2026",
+    description:
+      "Modelled 209 weeks of marketing spend across 7 channels with OLS regression (R² 0.56) to estimate marginal returns by channel and identify where budget reallocation creates the most value. Every KPI cross-checked in SQL; an unreliable high-return channel with too little spend share was flagged and excluded from recommendations.",
+    tags: ["SQL", "Python", "Power BI", "Regression"],
+    results: [
+      { value: "209", label: "weeks analysed" },
+      { value: "7", label: "channels modelled" },
+      { value: "0.56", label: "model R²" },
+      { value: "7.04x", label: "Instagram marginal return" },
+    ],
+    link: "https://github.com/tejudarak09/marketing-campaign-roi",
+  },
+  {
+    id: "sales-forecasting",
+    title: "Sales Forecasting & Seasonality Analysis",
+    category: "Sales Analytics · Dec 2026",
+    description:
+      "Analysed 1.07M retail transactions covering £20.33M of revenue over 24 months, quantified seasonality (November index 1.76 vs February 0.62), and built a trend-plus-seasonality forecast model that beat a seasonal-naive baseline. Revenue and monthly totals reproduced independently in SQL.",
+    tags: ["SQL", "Python", "Power BI", "Forecasting"],
+    results: [
+      { value: "1.07M", label: "transactions analysed" },
+      { value: "£20.33M", label: "revenue over 24 months" },
+      { value: "3.90%", label: "forecast MAPE" },
+      { value: "1.76", label: "November seasonal index" },
+    ],
+    link: "https://github.com/tejudarak09/sales-forecasting-analytics",
+  },
+  {
+    id: "hr-attrition",
+    title: "HR Attrition Analytics",
+    category: "People Analytics · Dec 2026",
+    description:
+      "Analysed 1,470 employee records to find where attrition risk concentrates: Sales Representatives at 39.76%, overtime employees at 30.53% vs 10.44%, and first-year employees at 34.88%. Built a logistic-regression risk model and reported its limitations and majority-class baseline honestly.",
+    tags: ["SQL", "Python", "Power BI", "Logistic Regression"],
+    results: [
+      { value: "1,470", label: "employees analysed" },
+      { value: "16.12%", label: "attrition rate" },
+      { value: "0.807", label: "model ROC-AUC" },
+      { value: "39.76%", label: "Sales Rep attrition" },
+    ],
+    link: "https://github.com/tejudarak09/hr-attrition-analytics",
+  },
+  {
+    id: "bank-loan-default",
+    title: "Bank Loan Default & Credit Risk Analytics",
+    category: "Risk Analytics · Dec 2026",
+    description:
+      "Analysed 1,000 credit applicants to identify early risk signals and design practical risk tiers — a negative checking-account balance meant a 49.27% bad-credit rate vs 11.68% with no account. Logistic-regression model excluding demographic fields for fairness, with a cost-sensitive decision threshold.",
+    tags: ["SQL", "Python", "Power BI", "Credit Risk"],
+    results: [
+      { value: "1,000", label: "applicants analysed" },
+      { value: "30%", label: "bad-credit rate" },
+      { value: "0.803", label: "model ROC-AUC" },
+      { value: "49.27%", label: "bad rate, negative balance" },
+    ],
+    link: "https://github.com/tejudarak09/bank-loan-default-analytics",
+  },
+  {
+    id: "retail-bi",
+    title: "Retail Business Intelligence & Profitability Analysis",
+    category: "Business Intelligence",
+    description:
+      "Analyzed retail sales with SQL (joins, aggregations, CTEs) to find revenue and profitability patterns. Power BI DAX measures and dashboard-ready outputs tracking sales, margins, regions and product KPIs.",
+    tags: ["SQL", "Power BI", "DAX", "Excel"],
+    results: [
+      { value: "$2.30M", label: "total sales" },
+      { value: "$286,397", label: "total profit" },
+      { value: "12.47%", label: "profit margin" },
+      { value: "5,009", label: "orders analyzed" },
+    ],
+    link: "https://github.com/tejudarak09/retail-bi-profitability",
+    caseStudy: {
+      overview:
+        "A retail BI build on the Superstore dataset: SQL star schema with 11 proven KPI queries, a 17-measure DAX library, and an Excel workbook of computed results — every number here was executed against the built database.",
+      problem:
+        "Retail leadership needs to know which products, regions and discount policies actually make money — and which quietly destroy margin.",
+      architecture: [
+        "DATA SOURCE — Superstore retail dataset",
+        "SQLITE STAR SCHEMA — fact_sales with customer, product and geography dimensions",
+        "SQL KPI LAYER — 11 proven queries: joins, CTEs, window functions",
+        "DAX LIBRARY — 17 measures for revenue, profit, margin and AOV",
+        "EXCEL WORKBOOK — 6 sheets of computed, reconciled results",
+        "POWER BI — dashboard assembled on Windows from the proven outputs",
+      ],
+      architectureNote: "This is the actual implemented analysis.",
+      dataSource:
+        "Superstore retail dataset: 9,994 order lines across products, customers and regions.",
+      ingestion:
+        "CSV loaded into SQLite staging tables, then modeled into a star schema with fact_sales and conformed dimensions.",
+      transformation:
+        "11 SQL KPI queries — category and subcategory profitability, regional margins, discount-band analysis, customer profitability — executed against the built database, identical across two full runs.",
+      storage:
+        "SQLite star schema; Excel workbook (6 sheets) with values reconciled exactly to the SQL outputs.",
+      dqChecks: [
+        "Analysis ran twice with identical outputs — fully deterministic",
+        "Every SQL query executed against the built database, not hand-written estimates",
+        "Excel values reconciled exactly to the SQL outputs",
+        "Discount-band finding cross-validates the SQL Business Insights portfolio",
+      ],
+      techUsed: ["SQL", "Power BI", "DAX", "Excel"],
+      outputs: [
+        "$2,297,200.86 sales, $286,397.02 profit, 12.47% margin across 5,009 orders",
+        "Discounts above 20% destroy $135,376.06 of profit",
+        "Tables lose $17,725.48 despite $206,965.53 in sales; West is the best region",
+        "Top customer by sales (Sean Miller, $25,043.05) is actually loss-making",
+      ],
+      challenges: [
+        "Modeling the Superstore data into a clean star schema without losing order-line grain",
+        "Making the discount-band profit analysis airtight enough to defend in an interview",
+      ],
+      future: [
+        "Assemble the .pbix on Windows with PBIX_BUILD_GUIDE.md — the SQL outputs are the answer key",
+        "Add a monthly profit-trend page once the dashboard is live",
+      ],
+    },
+  },
+  {
+    id: "customer-retention",
+    title: "Customer Retention & Marketing Campaign Analytics",
+    category: "Customer Analytics",
+    description:
+      "Segmented 2,237 customers with RFM and recency-based retention bands in Python and SQL. Champions and Loyal customers drive 88.64% of spend, and campaign response drops sharply as customers go dormant — a clear case for earlier re-engagement.",
+    tags: ["Python", "SQL", "Power BI", "Pandas"],
+    results: [
+      { value: "2,237", label: "customers segmented" },
+      { value: "88.64%", label: "spend from Champions + Loyal" },
+      { value: "27.18%", label: "accepted at least one campaign" },
+      { value: "14.93%", label: "final campaign response" },
+    ],
+  },
+  {
+    id: "dasheats",
+    title: "Food Delivery Analytics Dashboard",
+    category: "Live Dashboard",
+    description:
+      "A live executive dashboard for food-delivery KPIs over 48,029 orders — revenue, average order value and on-time delivery — built on a dbt medallion model over PostgreSQL with 38 data tests green.",
+    tags: ["SQL", "dbt", "PostgreSQL", "Streamlit"],
+    results: [
+      { value: "48,029", label: "orders in dashboard" },
+      { value: "₹3.67 Cr", label: "total revenue" },
+      { value: "₹766", label: "average order value" },
+      { value: "88.3%", label: "on-time delivery" },
+    ],
+    link: "https://food-delivery-analytics-sknto3urot5hms9fkfbdbk.streamlit.app/",
+    linkLabel: "Live Demo",
+  },
+];
+
+/* Earlier technical builds — kept for depth, below the analytics work. */
+export const alsoBuiltProjects: Project[] = [
   {
     id: "ecommerce-etl",
     title: "E-Commerce End-to-End Data Engineering Pipeline",
@@ -362,38 +508,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  {
-    id: "retail-bi",
-    title: "Retail Business Intelligence & Profitability Analysis",
-    category: "Analytics",
-    description:
-      "Analyzed retail sales with SQL (joins, aggregations, CTEs) to find revenue and profitability patterns. Built interactive Power BI dashboards tracking sales, margins, regions and product KPIs.",
-    tags: ["SQL", "Power BI", "DAX", "Excel"],
-    results: [],
-    inDevelopment: true,
-    scopeBullets: [
-      "Analyzed retail sales data using SQL queries, joins, aggregations, and CTEs to identify revenue trends and profitability patterns.",
-      "Developed interactive Power BI dashboards to monitor sales performance, profit margins, regional trends, and product-level KPIs.",
-      "Created DAX measures for total revenue, total profit, profit margin, and average order value.",
-      "Performed profitability analysis to identify underperforming products and evaluate discount patterns.",
-    ],
-  },
-  {
-    id: "customer-retention",
-    title: "Customer Retention & Marketing Campaign Analytics",
-    category: "Analytics",
-    description:
-      "Performed EDA with Python and Pandas on customer data; wrote SQL for lifetime value, frequency and retention metrics. Built RFM segmentation and cohort analysis, visualized in Power BI dashboards.",
-    tags: ["Python", "SQL", "Power BI", "Pandas"],
-    results: [],
-    inDevelopment: true,
-    scopeBullets: [
-      "Performed exploratory data analysis (EDA) using Python and Pandas to identify customer purchasing patterns and data-quality issues.",
-      "Developed SQL queries to analyze customer lifetime spending, purchase frequency, repeat purchases, and retention metrics.",
-      "Implemented RFM customer segmentation and cohort analysis to evaluate customer behavior and identify retention trends.",
-      "Built interactive Power BI dashboards to visualize customer segments, retention rates, and campaign performance.",
-    ],
-  },
 ];
 
 export interface MoreProject {
@@ -410,22 +524,6 @@ export interface MoreProject {
 
 export const moreProjects: MoreProject[] = [
   {
-    id: "dasheats",
-    title: "Food Delivery Analytics Engineering Platform",
-    description:
-      "A dbt-powered analytics engineering platform over PostgreSQL with a medallion model structure and a Streamlit executive dashboard for food-delivery KPIs.",
-    tags: ["dbt", "PostgreSQL", "Streamlit"],
-    results: [
-      { value: "50,000", label: "orders modeled" },
-      { value: "₹3.67 Cr", label: "total revenue" },
-      { value: "₹766", label: "average order value" },
-      { value: "88.3%", label: "on-time delivery" },
-      { value: "38", label: "dbt tests green" },
-    ],
-    link: "https://food-delivery-analytics-sknto3urot5hms9fkfbdbk.streamlit.app/",
-    linkLabel: "Live Demo",
-  },
-  {
     id: "urbankart-lakehouse",
     title: "UrbanKart Serverless Data Lakehouse",
     description:
@@ -441,7 +539,7 @@ export const moreProjects: MoreProject[] = [
 ];
 
 export const about =
-  "I am a Computer Science and Engineering graduate with a specialization in Data Science and an interest in building reliable data pipelines, cloud-based data workflows, and analytics-ready datasets. My technical interests include Python, SQL, data transformation, cloud storage, data quality, and modern data platforms. I enjoy solving data preparation challenges and designing workflows that turn raw data into useful information. I am looking to grow as a Data Engineer by building practical data solutions and continuously improving my engineering skills.";
+  "I am a Computer Science and Engineering graduate with a Data Science background. I analyse business and customer data with SQL and Python, and present the findings in Power BI, Tableau and Excel dashboards that stakeholders can act on. My project work covers marketing campaign ROI and spend optimization, sales forecasting and seasonality, retail profitability, customer retention and RFM segmentation, churn analysis and A/B testing, and HR attrition and credit-risk modelling — each built end to end, from raw data to a decision-ready view, with assumptions and limitations stated clearly.";
 
 export const certifications = [
   "Google Data Analytics Professional",
@@ -452,45 +550,45 @@ export const certifications = [
 
 export const contact = {
   heading: "Let's Build Something With Data.",
-  text: "Interested in discussing data engineering opportunities, cloud data platforms, or collaborative projects? Feel free to get in touch.",
+  text: "Interested in discussing data analytics, dashboards, or collaborative projects? Feel free to get in touch.",
 };
 
-/* Interactive pipeline demo — simulated messages, no real execution. */
-export const demoStages = ["INGEST", "VALIDATE", "TRANSFORM", "LOAD", "ANALYZE"];
+/* Interactive analytics-workflow demo — simulated messages, no real execution. */
+export const demoStages = ["QUESTION", "CLEAN", "ANALYZE", "VISUALIZE", "RECOMMEND"];
 
 export const demoLogs: Record<string, string[]> = {
-  INGEST: [
-    "[ingest] connecting to source…",
-    "[ingest] fetched 1,240 records from staging API",
-    "[ingest] wrote raw batch to landing zone",
+  QUESTION: [
+    "[question] framing the business question…",
+    "[question] KPI defined: revenue, margin, retention",
+    "[question] success metric agreed with stakeholders",
   ],
-  VALIDATE: [
-    "[validate] running 38 data-quality checks…",
-    "[validate] 0 duplicates, 0 null keys detected",
-    "[validate] all checks passed",
-  ],
-  TRANSFORM: [
-    "[transform] cleansing + conforming records…",
-    "[transform] built fact_orders (1,240 rows)",
-    "[transform] built dim_customer, dim_product",
-  ],
-  LOAD: [
-    "[load] loading analytics tables…",
-    "[load] 1,240 rows committed, 0 conflicts",
-    "[load] load complete",
+  CLEAN: [
+    "[clean] extracting data with SQL…",
+    "[clean] 0 duplicates, 0 null keys after cleaning",
+    "[clean] data validated and ready to analyse",
   ],
   ANALYZE: [
-    "[analyze] refreshing KPI aggregates…",
-    "[analyze] revenue ₹4.2L · AOV ₹8,900 · 98.1% clean",
-    "[analyze] dashboard ready",
+    "[analyze] running exploratory analysis in Python…",
+    "[analyze] segmenting customers by RFM…",
+    "[analyze] key drivers identified",
+  ],
+  VISUALIZE: [
+    "[visualize] building Power BI dashboard…",
+    "[visualize] KPIs, trends and segments charted",
+    "[visualize] dashboard ready to share",
+  ],
+  RECOMMEND: [
+    "[recommend] summarising findings…",
+    "[recommend] top action: re-engage dormant customers early",
+    "[recommend] decision-ready summary delivered",
   ],
 };
 
 export const demoErrorLogs = [
-  "[transform] cleansing + conforming records…",
-  "[transform] ERROR: schema drift on column 'order_total' (expected NUMERIC, got TEXT)",
-  "[transform] batch quarantined — 212 rows held for review",
-  "[demo] pipeline halted. Fix the schema mapping, then press Reset and run again.",
+  "[analyze] running exploratory analysis in Python…",
+  "[analyze] WARNING: discount column has inconsistent values",
+  "[analyze] affected rows quarantined — 212 held for review",
+  "[demo] analysis paused. Fix the data issue, then press Reset and run again.",
 ];
 
 export const footerNote = "Built by Tejasvi Darak · Hyderabad, India";

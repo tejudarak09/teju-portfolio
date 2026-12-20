@@ -58,10 +58,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       <div className="px-6 pb-6 pt-8">
         <div className="flex items-start justify-between">
           <ProfilePhoto />
-          <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-moss">
-            <span className="h-1.5 w-1.5 rounded-full bg-moss" aria-hidden="true" />
-            Open
-          </span>
         </div>
         <h2 className="mt-4 text-sm font-bold tracking-wide text-white">
           {profile.name}

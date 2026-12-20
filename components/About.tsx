@@ -20,7 +20,7 @@ export default function About() {
           id="about-heading"
           className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
         >
-          Aspiring Data Engineer
+          Data Analyst
         </h2>
         <div className="mt-5 flex gap-4">
           <Quote

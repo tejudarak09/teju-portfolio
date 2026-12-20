@@ -6,13 +6,13 @@ import {
   ArrowDown,
   ChevronDown,
   ExternalLink,
-  Hammer,
   Mail,
 } from "lucide-react";
 import { GithubIcon } from "./icons";
 import SectionLabel from "./SectionLabel";
 import {
   projects,
+  alsoBuiltProjects,
   moreProjects,
   profile,
   type Project,
@@ -174,8 +174,7 @@ function CaseStudy({ project }: { project: Project }) {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [open, setOpen] = useState(false);
-  const inDev = project.inDevelopment === true;
-  const showDetails = !inDev && !!project.caseStudy;
+  const showDetails = !!project.caseStudy;
 
   return (
     <motion.article
@@ -191,12 +190,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold">
             {project.category}
           </span>
-          {inDev && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-ember/40 bg-ember/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ember">
-              <Hammer className="h-3 w-3" aria-hidden="true" />
-              In Development
-            </span>
-          )}
         </div>
         <span className="font-mono text-xs text-mist/60">
           {String(index + 1).padStart(2, "0")}
@@ -222,24 +215,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         ))}
       </div>
 
-      {inDev && project.scopeBullets && (
-        <ul className="mt-4 space-y-1.5" aria-label="Planned scope">
-          {project.scopeBullets.map((s) => (
-            <li
-              key={s}
-              className="flex items-start gap-2.5 text-sm leading-relaxed text-mist"
-            >
-              <span
-                className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-                aria-hidden="true"
-              />
-              {s}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {!inDev && project.results.length > 0 && (
+      {project.results.length > 0 && (
         <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {project.results.map((r) => (
             <div
@@ -272,6 +248,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               aria-hidden="true"
             />
           </button>
+          <LinkButton project={project} />
+        </div>
+      )}
+
+      {!showDetails && (project.link || project.linkLabel) && (
+        <div className="mt-4">
           <LinkButton project={project} />
         </div>
       )}
@@ -365,9 +347,9 @@ export default function Projects() {
         Work that speaks in numbers
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-mist">
-        Featured below are the current CV projects — completed builds with
-        verified results, plus in-development work clearly marked. Expand any
-        completed card for the full case study.
+        Data Analyst work first — marketing, sales, customer, HR and risk
+        analytics with verified results and GitHub links. Expand any card
+        with a case study for the full detail.
       </p>
       <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-2">
         {projects.map((p, i) => (
@@ -376,14 +358,18 @@ export default function Projects() {
       </div>
 
       <div className="mt-12">
-        <SectionLabel>More Projects</SectionLabel>
+        <SectionLabel>Technical Foundations</SectionLabel>
         <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
           Also built
         </h3>
         <p className="mt-2 max-w-2xl text-sm text-mist">
-          Additional completed projects with real data and verified results.
+          Earlier technical builds that underpin the analytics work above —
+          data pipelines and cloud platforms, kept for depth.
         </p>
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
+          {alsoBuiltProjects.map((p, i) => (
+            <ProjectCard key={p.id} project={p} index={i} />
+          ))}
           {moreProjects.map((p, i) => (
             <MoreProjectCard key={p.id} project={p} index={i} />
           ))}

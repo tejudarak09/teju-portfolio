@@ -15,12 +15,12 @@ export default function Journey() {
         transition={{ duration: 0.45 }}
         className="rounded-2xl border border-line bg-card p-6 shadow-card sm:p-8"
       >
-        <SectionLabel>Engineering Journey</SectionLabel>
+        <SectionLabel>Analytics Journey</SectionLabel>
         <h2
           id="journey-heading"
           className="mt-2 text-2xl font-bold tracking-tight text-white"
         >
-          From classroom to pipelines
+          From classroom to business decisions
         </h2>
 
         {/* Education */}

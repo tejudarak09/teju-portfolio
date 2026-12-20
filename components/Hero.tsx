@@ -44,12 +44,6 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="mt-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-moss/30 bg-moss/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-moss">
-            <span className="h-1.5 w-1.5 rounded-full bg-moss" aria-hidden="true" />
-            {hero.statusBadge}
-          </span>
-        </div>
       </motion.div>
     </section>
   );

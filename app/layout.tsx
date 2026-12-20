@@ -14,9 +14,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Tejasvi Darak — Aspiring Data Engineer",
+  title: "Tejasvi Darak — Data Analyst",
   description:
-    "Portfolio of Tejasvi Darak, a Computer Science graduate building reliable data pipelines, ETL workflows, and analytics-ready data solutions.",
+    "Portfolio of Tejasvi Darak, a Data Analyst and Computer Science graduate turning business data into decisions with SQL, Python, Power BI, Tableau and Excel.",
 };
 
 export default function RootLayout({

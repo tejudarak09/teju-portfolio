@@ -22,7 +22,7 @@ export default function PipelineDemo() {
     Array(demoStages.length).fill("pending")
   );
   const [logs, setLogs] = useState<string[]>([
-    "[demo] press “Run Demo” to simulate a pipeline run. Nothing here executes a real pipeline.",
+    "[demo] press “Run Demo” to simulate an analysis workflow. Nothing here runs on real data.",
   ]);
   const [running, setRunning] = useState(false);
   const timers = useRef<number[]>([]);
@@ -39,7 +39,7 @@ export default function PipelineDemo() {
     setStatuses(Array(demoStages.length).fill("pending"));
     setRunning(false);
     setLogs([
-      "[demo] press “Run Demo” to simulate a pipeline run. Nothing here executes a real pipeline.",
+      "[demo] press “Run Demo” to simulate an analysis workflow. Nothing here runs on real data.",
     ]);
   };
 
@@ -49,7 +49,7 @@ export default function PipelineDemo() {
   const run = (withError: boolean) => {
     reset();
     setRunning(true);
-    const failAt = withError ? 2 : -1; // TRANSFORM stage
+    const failAt = withError ? 2 : -1; // ANALYZE stage
 
     demoStages.forEach((stage, i) => {
       const startAt = 400 + i * STEP_MS;
@@ -101,17 +101,17 @@ export default function PipelineDemo() {
           id="demo-heading"
           className="mt-2 text-2xl font-bold tracking-tight text-white"
         >
-          Pipeline demo
+          Analytics workflow demo
         </h2>
         <p className="mt-2 text-sm text-mist">
-          Simulated, no real pipeline runs — mock data only, no backend or
+          Simulated, no real data involved — mock numbers only, no backend or
           credentials involved.
         </p>
 
         {/* Stages */}
         <ol
           className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-stretch"
-          aria-label="Pipeline stages"
+          aria-label="Analysis stages"
         >
           {demoStages.map((stage, i) => (
             <li key={stage} className="flex flex-1 items-stretch gap-2">
