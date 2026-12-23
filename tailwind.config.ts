@@ -10,22 +10,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#080808", // main background
-        panel: "#101010", // sidebar background
-        card: "#191919", // card background
-        carddeep: "#141414", // secondary card background
-        line: "#262626", // subtle dark-gray borders
-        gold: "#E9A13B", // primary amber/gold accent
-        ember: "#E4692C", // secondary orange accent
-        mist: "#A6A6A6", // muted gray secondary text
-        moss: "#6FA98A", // muted green success
+        paper: "#FAF8F4",
+        navy: "#0F2A44",
+        navydeep: "#0A1E33",
+        teal: "#0E7C86",
+        tealdeep: "#0A5F67",
+        tealsoft: "#E6F2F2",
+        inktext: "#1B2A3A",
+        muted: "#52657A",
+        line: "#E2DCD0",
+        lineteal: "#CFE0E0",
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        card: "0 8px 24px rgba(0, 0, 0, 0.45)",
+        soft: "0 10px 30px rgba(15, 42, 68, 0.08)",
+        lift: "0 18px 40px rgba(15, 42, 68, 0.14)",
       },
     },
   },

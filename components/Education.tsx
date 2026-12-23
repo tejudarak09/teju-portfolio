@@ -7,69 +7,69 @@ import { certifications, education } from "@/lib/data";
 
 export default function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="mt-14">
-      <SectionLabel>Education & Certifications</SectionLabel>
+    <section id="education" aria-labelledby="education-heading" className="mt-20">
+      <SectionLabel>Education &amp; Certifications</SectionLabel>
       <h2
         id="education-heading"
-        className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl"
       >
         Foundation
       </h2>
-      <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <motion.div
+
+      <div className="mt-9 grid gap-5 lg:grid-cols-2">
+        <motion.article
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.35 }}
-          className="rounded-2xl border border-line bg-card p-6"
+          transition={{ duration: 0.4 }}
+          className="rounded-3xl border border-line bg-white p-7 shadow-soft sm:p-8"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/10 text-gold">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tealsoft text-tealdeep">
               <GraduationCap className="h-5 w-5" aria-hidden="true" />
             </span>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mist">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-tealdeep">
               Education
             </p>
           </div>
-          <p className="mt-4 text-lg font-bold text-white">
-            {education.degree}
+          <h3 className="mt-5 text-xl font-bold text-navy">
+            {education.degree} — {education.field}
+          </h3>
+          <p className="mt-2 text-muted">
+            {education.school} · {education.years}
           </p>
-          <p className="mt-1 text-sm text-mist">{education.field}</p>
-          <p className="mt-3 text-sm text-mist">
-            {education.school} · Graduated {education.years.split("–")[1]?.trim() ?? education.years}
+          <p className="mt-4 inline-flex rounded-full border border-lineteal bg-tealsoft px-3.5 py-1.5 text-sm font-bold text-tealdeep">
+            {education.gpa}
           </p>
-        </motion.div>
+        </motion.article>
 
-        <motion.div
+        <motion.article
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.35, delay: 0.07 }}
-          className="rounded-2xl border border-line bg-card p-6"
+          transition={{ duration: 0.4, delay: 0.07 }}
+          className="rounded-3xl border border-line bg-white p-7 shadow-soft sm:p-8"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/10 text-gold">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tealsoft text-tealdeep">
               <Award className="h-5 w-5" aria-hidden="true" />
             </span>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mist">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-tealdeep">
               Certifications
             </p>
           </div>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-5 space-y-2.5">
             {certifications.map((cert) => (
               <li
                 key={cert}
-                className="flex items-center gap-2.5 rounded-xl border border-line bg-carddeep px-4 py-2.5 text-sm font-medium text-white/90"
+                className="flex items-center gap-3 rounded-2xl border border-line bg-paper px-4 py-3 text-sm font-semibold text-navy"
               >
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-                  aria-hidden="true"
-                />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
                 {cert}
               </li>
             ))}
           </ul>
-        </motion.div>
+        </motion.article>
       </div>
     </section>
   );

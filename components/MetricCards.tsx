@@ -1,57 +1,56 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { metricCards } from "@/lib/data";
-import Sparkline from "./Sparkline";
+import { ArrowRight } from "lucide-react";
+import { capabilities } from "@/lib/data";
 
-const badgeTones: Record<string, string> = {
-  gold: "border-gold/30 bg-gold/10 text-gold",
-  green: "border-moss/30 bg-moss/10 text-moss",
-  orange: "border-ember/30 bg-ember/10 text-ember",
-};
-
-export default function MetricCards() {
+/** Two equal capability cards — analytics and engineering. */
+export default function Capabilities() {
   return (
-    <div
-      className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
-      role="list"
-      aria-label="Portfolio highlights"
-    >
-      {metricCards.map((card, i) => {
-        const Icon = card.icon;
-        return (
-          <motion.div
-            key={card.title}
-            role="listitem"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            className="rounded-2xl border border-line bg-card p-5 shadow-card transition-colors hover:border-gold/30"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-carddeep text-gold">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+    <section aria-labelledby="capabilities-heading" className="pt-16">
+      <h2 id="capabilities-heading" className="sr-only">
+        What I do
+      </h2>
+      <div className="grid gap-5 lg:grid-cols-2">
+        {capabilities.map((cap, i) => {
+          const Icon = cap.icon;
+          return (
+            <motion.article
+              key={cap.track}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="rounded-3xl border border-line bg-white p-7 shadow-soft sm:p-8"
+            >
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tealsoft text-tealdeep">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.14em] text-mist">
-                  {card.title}
-                </p>
+                <h3 className="text-2xl font-bold tracking-tight text-navy">{cap.title}</h3>
               </div>
-              <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badgeTones[card.badgeTone]}`}
+              <p className="mt-4 leading-relaxed text-muted">{cap.description}</p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${cap.title} skills`}>
+                {cap.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-lineteal bg-paper px-3 py-1.5 text-[13px] font-medium text-navy"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#projects"
+                className="mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-tealdeep transition-colors hover:text-navy"
               >
-                {card.badge}
-              </span>
-            </div>
-            <p className="mt-4 text-3xl font-bold tracking-tight text-white">
-              {card.value}
-            </p>
-            <p className="mt-1 text-xs text-mist">{card.description}</p>
-            <Sparkline seed={card.seed} className="mt-3 h-8 w-full" />
-          </motion.div>
-        );
-      })}
-    </div>
+                See {cap.track === "analytics" ? "analytics" : "engineering"} projects
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </motion.article>
+          );
+        })}
+      </div>
+    </section>
   );
 }

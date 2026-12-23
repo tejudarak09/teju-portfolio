@@ -1,28 +1,26 @@
-import Sidebar from "@/components/Sidebar";
+import TopNav from "@/components/Sidebar";
 import Hero from "@/components/Hero";
-import MetricCards from "@/components/MetricCards";
-import StatCards from "@/components/StatCards";
-import Journey from "@/components/Journey";
+import Capabilities from "@/components/MetricCards";
+import ProofStrip from "@/components/StatCards";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
-import PipelineDemo from "@/components/PipelineDemo";
+import HowIWork from "@/components/Journey";
 import Skills from "@/components/Skills";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <div className="bg-grid min-h-screen bg-ink text-white">
-      <Sidebar />
-      <main className="lg:pl-[240px]">
-        <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
-          <Hero />
-          <MetricCards />
-          <StatCards />
-          <Journey />
+    <div className="min-h-screen bg-paper text-inktext">
+      <TopNav />
+      <main>
+        <Hero />
+        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+          <Capabilities />
+          <ProofStrip />
           <About />
           <Projects />
-          <PipelineDemo />
+          <HowIWork />
           <Skills />
           <Education />
           <Contact />

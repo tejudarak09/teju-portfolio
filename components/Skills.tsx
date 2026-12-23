@@ -6,38 +6,38 @@ import { skillCategories } from "@/lib/data";
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="mt-14">
-      <SectionLabel>Technical Expertise</SectionLabel>
+    <section id="skills" aria-labelledby="skills-heading" className="mt-20">
+      <SectionLabel>Technical Skills</SectionLabel>
       <h2
         id="skills-heading"
-        className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl"
       >
         Tools I can discuss and demonstrate
       </h2>
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+      <div className="mt-9 grid gap-5 lg:grid-cols-3">
         {skillCategories.map((cat, i) => (
-          <motion.div
+          <motion.article
             key={cat.title}
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.35, delay: (i % 3) * 0.06 }}
-            className="rounded-2xl border border-line bg-card p-5"
+            transition={{ duration: 0.4, delay: i * 0.07 }}
+            className="rounded-3xl border border-line bg-white p-7 shadow-soft"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-              {cat.title}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <h3 className="text-lg font-bold text-navy">{cat.title}</h3>
+            <p className="mt-1 text-sm text-muted">{cat.description}</p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${cat.title} skills`}>
               {cat.skills.map((skill) => (
-                <span
+                <li
                   key={skill}
-                  className="rounded-lg border border-line bg-carddeep px-2.5 py-1 text-xs font-medium text-white/90 transition-colors hover:border-gold/40 hover:text-gold"
+                  className="rounded-full border border-lineteal bg-paper px-3 py-1.5 text-[13px] font-medium text-navy"
                 >
                   {skill}
-                </span>
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </motion.article>
         ))}
       </div>
     </section>

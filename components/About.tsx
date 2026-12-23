@@ -1,35 +1,49 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
 import SectionLabel from "./SectionLabel";
-import { about } from "@/lib/data";
+import { aboutParagraphs, principles } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="mt-14">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.45 }}
-        className="rounded-2xl border border-line bg-card p-6 shadow-card sm:p-8"
+    <section id="about" aria-labelledby="about-heading" className="mt-20">
+      <SectionLabel>About</SectionLabel>
+      <h2
+        id="about-heading"
+        className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-navy sm:text-4xl"
       >
-        <SectionLabel>About</SectionLabel>
-        <h2
-          id="about-heading"
-          className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        One person, both sides of the data stack
+      </h2>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="space-y-5 text-base leading-relaxed text-muted"
         >
-          Data Analyst
-        </h2>
-        <div className="mt-5 flex gap-4">
-          <Quote
-            className="h-6 w-6 shrink-0 rotate-180 text-gold/60"
-            aria-hidden="true"
-          />
-          <p className="max-w-3xl text-[15px] leading-relaxed text-mist">{about}</p>
-        </div>
-      </motion.div>
+          {aboutParagraphs.map((para) => (
+            <p key={para.slice(0, 32)}>{para}</p>
+          ))}
+        </motion.div>
+
+        <motion.ul
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="space-y-4"
+          aria-label="Working principles"
+        >
+          {principles.map((p) => (
+            <li key={p.title} className="rounded-2xl border border-line bg-white p-5 shadow-soft">
+              <p className="font-bold text-navy">{p.title}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.text}</p>
+            </li>
+          ))}
+        </motion.ul>
+      </div>
     </section>
   );
 }

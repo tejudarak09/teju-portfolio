@@ -14,9 +14,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Tejasvi Darak — Data Analyst",
+  title: "Tejasvi Darak — Data Analyst & Data Engineer",
   description:
-    "Portfolio of Tejasvi Darak, a Data Analyst and Computer Science graduate turning business data into decisions with SQL, Python, Power BI, Tableau and Excel.",
+    "Portfolio of Tejasvi Darak, Data Analyst and Data Engineer in Hyderabad: SQL, Python, Power BI and Tableau analytics, plus ETL, dbt, Airflow, Kafka, PySpark and AWS data pipelines.",
 };
 
 export default function RootLayout({
@@ -26,9 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>
