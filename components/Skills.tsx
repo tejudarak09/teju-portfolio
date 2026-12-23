@@ -6,7 +6,7 @@ import { skillCategories } from "@/lib/data";
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="mt-20">
+    <section id="skills" aria-labelledby="skills-heading" className="mt-24">
       <SectionLabel>Technical Skills</SectionLabel>
       <h2
         id="skills-heading"
@@ -23,7 +23,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.4, delay: i * 0.07 }}
-            className="rounded-3xl border border-line bg-white p-7 shadow-soft"
+            className="rounded-3xl border border-line bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-lineteal hover:shadow-lift"
           >
             <h3 className="text-lg font-bold text-navy">{cat.title}</h3>
             <p className="mt-1 text-sm text-muted">{cat.description}</p>

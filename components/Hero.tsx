@@ -1,32 +1,41 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, GraduationCap, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { hero, profile } from "@/lib/data";
 
-function ProfilePhoto() {
-  const [failed, setFailed] = useState(false);
-  if (failed) {
-    return (
-      <div
-        className="flex aspect-[4/5] w-full items-center justify-center rounded-3xl bg-navy text-6xl font-bold text-white"
-        role="img"
-        aria-label="Tejasvi Darak"
-      >
+function MonogramCard() {
+  return (
+    <div
+      className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-navy px-8 text-center"
+      aria-hidden="true"
+    >
+      {/* Subtle blueprint grid */}
+      <svg className="absolute inset-0 h-full w-full opacity-[0.14]" aria-hidden="true">
+        <defs>
+          <pattern id="hero-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+            <path d="M28 0H0v28" fill="none" stroke="#FFFFFF" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hero-grid)" />
+      </svg>
+      <div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-white/25 bg-white/10 text-4xl font-bold tracking-wide text-white">
         {profile.initials}
       </div>
-    );
-  }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/profile.jpg"
-      alt="Tejasvi Darak"
-      onError={() => setFailed(true)}
-      className="aspect-[4/5] w-full rounded-3xl object-cover"
-    />
+      {/* Decorative bar-chart motif */}
+      <svg viewBox="0 0 180 72" className="relative mt-10 h-[72px] w-[180px]" aria-hidden="true">
+        <rect x="6" y="46" width="18" height="22" rx="4" fill="#FFFFFF" opacity="0.35" />
+        <rect x="38" y="34" width="18" height="34" rx="4" fill="#2BB3A3" opacity="0.65" />
+        <rect x="70" y="22" width="18" height="46" rx="4" fill="#2BB3A3" />
+        <rect x="102" y="30" width="18" height="38" rx="4" fill="#FFFFFF" opacity="0.75" />
+        <rect x="134" y="10" width="18" height="58" rx="4" fill="#FFFFFF" />
+        <path d="M15 42 L47 30 L79 18 L111 26 L143 6" fill="none" stroke="#7FE3D4" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+      <p className="relative mt-8 text-xs font-bold uppercase tracking-[0.28em] text-white/70">
+        Pipelines · Analysis · Dashboards
+      </p>
+    </div>
   );
 }
 
@@ -94,6 +103,19 @@ export default function Hero() {
               LinkedIn
             </a>
           </div>
+
+          <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6" aria-label="Portfolio summary">
+            {[
+              ["10", "end-to-end projects"],
+              ["6", "analytics builds"],
+              ["4", "engineering builds"],
+            ].map(([value, label]) => (
+              <div key={label}>
+                <dd className="text-2xl font-bold tracking-tight text-navy">{value}</dd>
+                <dt className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</dt>
+              </div>
+            ))}
+          </dl>
         </motion.div>
 
         <motion.div
@@ -104,7 +126,7 @@ export default function Hero() {
         >
           <div className="absolute -right-4 -top-4 h-full w-full rounded-3xl border border-lineteal bg-tealsoft" aria-hidden="true" />
           <div className="relative rounded-3xl border border-line bg-white p-3 shadow-lift">
-            <ProfilePhoto />
+            <MonogramCard />
             <div className="flex items-end justify-between gap-4 px-2 pb-2 pt-4">
               <div>
                 <p className="text-sm font-bold text-navy">{profile.name}</p>

@@ -21,7 +21,7 @@ export default function Capabilities() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="rounded-3xl border border-line bg-white p-7 shadow-soft sm:p-8"
+              className="rounded-3xl border border-line bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-lineteal hover:shadow-lift sm:p-8"
             >
               <div className="flex items-center gap-4">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tealsoft text-tealdeep">

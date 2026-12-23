@@ -72,8 +72,12 @@ function ProjectCard({ project }: { project: Project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.35 }}
-      className="flex flex-col rounded-3xl border border-line bg-white p-7 shadow-soft"
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-lineteal hover:shadow-lift"
     >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 h-1 ${isAnalytics ? "bg-teal" : "bg-navy"}`}
+      />
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${
@@ -169,7 +173,7 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="mt-20">
+    <section id="projects" aria-labelledby="projects-heading" className="mt-24">
       <SectionLabel>Selected Projects</SectionLabel>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h2
@@ -209,7 +213,12 @@ export default function Projects() {
         })}
       </div>
 
-      <motion.div layout className="mt-8 grid gap-5 lg:grid-cols-2">
+      <p aria-live="polite" className="mt-4 text-sm font-medium text-muted">
+        Showing {visible.length} of {projects.length} projects
+        {filter !== "all" ? ` in ${filter === "analytics" ? "Data Analytics" : "Data Engineering"}` : ""}
+      </p>
+
+      <motion.div layout className="mt-6 grid gap-5 lg:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {visible.map((project) => (
             <ProjectCard key={project.id} project={project} />

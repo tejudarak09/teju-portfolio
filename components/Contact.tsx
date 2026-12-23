@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { contact, footerNote, profile } from "@/lib/data";
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="mt-20">
+    <section id="contact" aria-labelledby="contact-heading" className="mt-24">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -25,6 +25,10 @@ export default function Contact() {
           {contact.heading}
         </h2>
         <p className="mx-auto mt-4 max-w-xl leading-relaxed text-white/75">{contact.text}</p>
+        <p className="mx-auto mt-3 max-w-xl text-sm text-white/60">
+          I also share short Data Analyst insights on LinkedIn — concepts, KPI thinking and
+          dashboard design.
+        </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a
@@ -61,6 +65,13 @@ export default function Contact() {
         <p className="text-xs font-medium text-muted">
           Data Analyst &amp; Data Engineer · SQL · Python · Power BI · dbt · AWS
         </p>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-bold text-tealdeep transition-colors hover:text-navy"
+        >
+          Back to top
+          <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </footer>
     </section>
   );

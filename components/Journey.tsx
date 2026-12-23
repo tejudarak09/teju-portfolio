@@ -7,7 +7,7 @@ import { workflowSteps } from "@/lib/data";
 /** Static "How I work" strip — replaces the old journey timeline. */
 export default function HowIWork() {
   return (
-    <section aria-labelledby="workflow-heading" className="mt-20">
+    <section aria-labelledby="workflow-heading" className="mt-24">
       <SectionLabel>How I Work</SectionLabel>
       <h2
         id="workflow-heading"
@@ -24,7 +24,7 @@ export default function HowIWork() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.4, delay: i * 0.07 }}
-            className="relative rounded-3xl border border-line bg-white p-6 shadow-soft"
+            className="relative rounded-3xl border border-line bg-white p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-lineteal hover:shadow-lift"
           >
             <span className="font-mono text-sm font-bold text-teal">
               {String(i + 1).padStart(2, "0")}

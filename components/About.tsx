@@ -6,7 +6,7 @@ import { aboutParagraphs, principles } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="mt-20">
+    <section id="about" aria-labelledby="about-heading" className="mt-24">
       <SectionLabel>About</SectionLabel>
       <h2
         id="about-heading"

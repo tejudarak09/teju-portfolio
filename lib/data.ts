@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BarChart3, DatabaseZap } from "lucide-react";
+import { BarChart3, Cloud, DatabaseZap, LayoutDashboard, LineChart, Workflow } from "lucide-react";
 
 /* ============================================================
    CENTRAL CONTENT FILE — Tejasvi Darak
@@ -20,6 +20,7 @@ export const profile = {
 
 export const navItems = [
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
@@ -458,10 +459,54 @@ export const education = {
 };
 
 export const certifications = [
-  "Google Data Analytics Professional",
-  "AWS Certified Cloud Practitioner",
-  "Microsoft Azure Fundamentals",
-  "GitHub Foundations",
+  { name: "Google Data Analytics Professional", issuer: "Google · Coursera" },
+  { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services" },
+  { name: "Microsoft Azure Fundamentals", issuer: "Microsoft" },
+  { name: "GitHub Foundations", issuer: "GitHub" },
+];
+
+export interface Service {
+  title: string;
+  icon: LucideIcon;
+  description: string;
+  deliverables: string[];
+}
+
+/* Services grounded in the built projects below — no client/employer claims. */
+export const services: Service[] = [
+  {
+    title: "BI Dashboards & KPI Reporting",
+    icon: LayoutDashboard,
+    description:
+      "Decision-ready dashboards in Power BI, Tableau, Excel and Streamlit, built on defined KPIs and reconciled measures.",
+    deliverables: ["KPI design & DAX measures", "Executive dashboard views", "Margin, revenue & retention reporting"],
+  },
+  {
+    title: "SQL / Python Analysis & Forecasting",
+    icon: LineChart,
+    description:
+      "Exploratory analysis, segmentation, regression and forecasting that answer a business question with evidence.",
+    deliverables: ["Marketing ROI & spend optimisation", "Sales forecasting & seasonality", "RFM, attrition & credit-risk models"],
+  },
+  {
+    title: "ETL / ELT Pipelines & Data Quality",
+    icon: Workflow,
+    description:
+      "Batch and streaming pipelines that land clean, tested, analytics-ready tables instead of raw dumps.",
+    deliverables: ["Airflow-orchestrated batch ETL", "Kafka + PySpark streaming", "dbt models with automated data tests"],
+  },
+  {
+    title: "Cloud Data Platforms on AWS",
+    icon: Cloud,
+    description:
+      "Serverless lakehouse patterns on AWS — raw landing, transformation, quarantine for bad data, and SQL access on top.",
+    deliverables: ["S3 + Lambda transformation", "Glue catalog & Athena queries", "Curated Parquet with DQ quarantine"],
+  },
+];
+
+export const coreStack = [
+  "SQL", "Python", "Power BI", "Tableau", "PostgreSQL", "dbt",
+  "Apache Airflow", "Apache Kafka", "PySpark", "AWS",
 ];
 
 export const contact = {
@@ -469,4 +514,4 @@ export const contact = {
   text: "Interested in discussing data analytics, data engineering, dashboards or collaborative projects? The fastest way to reach me is email or LinkedIn.",
 };
 
-export const footerNote = "Built by Tejasvi Darak · Hyderabad, India";
+export const footerNote = "© 2026 Tejasvi Darak · Hyderabad, India";
