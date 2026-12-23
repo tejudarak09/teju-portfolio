@@ -22,8 +22,9 @@ export const navItems = [
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
+  { id: "demo", label: "Live Demo" },
+  { id: "testing", label: "Testing" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -506,6 +507,157 @@ export const services: Service[] = [
 export const coreStack = [
   "SQL", "Python", "Power BI", "Tableau", "PostgreSQL", "dbt",
   "Apache Airflow", "Apache Kafka", "PySpark", "AWS",
+];
+
+/* Live demo showcase — DashEats, the one public running dashboard. */
+export const liveDemo = {
+  eyebrow: "Live Project Demo",
+  title: "DashEats: food-delivery analytics, running live",
+  description:
+    "An analytics-engineering build that takes food-delivery orders in PostgreSQL through dbt medallion models — staging, intermediate and marts — guarded by 38 data tests, and serves the result as a Streamlit executive dashboard you can open right now.",
+  url: "https://food-delivery-analytics-sknto3urot5hms9fkfbdbk.streamlit.app/",
+  pipeline: ["PostgreSQL", "dbt staging", "dbt intermediate", "dbt marts", "38 data tests", "Streamlit dashboard"],
+  kpis: [
+    { value: "48,029", label: "orders in dashboard" },
+    { value: "₹3.67 Cr", label: "total revenue" },
+    { value: "₹766", label: "average order value" },
+    { value: "88.3%", label: "on-time delivery" },
+  ],
+  explore: [
+    "Revenue performance across the order base",
+    "Average order value and what drives it",
+    "On-time delivery rate as an operations KPI",
+  ],
+  note: "Code for the other projects is linked from their cards in the Projects section above.",
+};
+
+export interface TestingEvidence {
+  title: string;
+  detail: string;
+  result: string;
+}
+
+export interface TestingCategory {
+  id: string;
+  label: string;
+  title: string;
+  summary: string;
+  evidence: TestingEvidence[];
+}
+
+/*
+ * Testing & validation evidence from the personal projects on this page.
+ * Every count below comes from a built project — no coverage or CI claims.
+ */
+export const testingCategories: TestingCategory[] = [
+  {
+    id: "data-tests",
+    label: "Data Tests & DQ",
+    title: "Automated checks inside the pipelines",
+    summary:
+      "Tests run where the data is modelled, so bad records fail loudly instead of quietly reaching a dashboard.",
+    evidence: [
+      {
+        title: "dbt data tests — DashEats",
+        detail:
+          "38 tests across the medallion model: 14 unique, 14 not_null, 4 accepted_values, 3 relationships and 3 singular tests (no negative order totals, no orphan order items, sane delivery times).",
+        result: "38 / 38 green",
+      },
+      {
+        title: "Pipeline data-quality checks — E-Commerce ETL",
+        detail:
+          "Automated validation over 50,000 orders: duplicate detection on order keys, null and range checks on amounts and dates, and referential integrity between facts and dimensions.",
+        result: "All checks green",
+      },
+      {
+        title: "Quarantine pattern — UrbanKart Lakehouse",
+        detail:
+          "Records that fail data-quality rules are quarantined during the Lambda transform instead of landing in the curated Parquet layer queried through Glue and Athena.",
+        result: "Bad data isolated",
+      },
+    ],
+  },
+  {
+    id: "sql-reconciliation",
+    label: "SQL Reconciliation",
+    title: "Every headline number reproduced a second way",
+    summary:
+      "Analysis results are not trusted from one tool alone — KPIs are rebuilt independently in SQL and compared.",
+    evidence: [
+      {
+        title: "Analytics KPIs cross-checked in SQL",
+        detail:
+          "Marketing ROI, HR attrition and credit-risk headline KPIs were each reproduced independently in SQL against the same data used for the Python analysis.",
+        result: "Matched",
+      },
+      {
+        title: "Sales forecasting totals, month by month",
+        detail:
+          "Revenue and monthly totals from 1.07M transactions were rebuilt in SQL and matched the Python figures for every one of the 24 months.",
+        result: "24 / 24 months matched",
+      },
+      {
+        title: "Retail BI workbook reconciled to SQL",
+        detail:
+          "Excel workbook values were reconciled exactly to the SQL star-schema outputs, and the full analysis ran twice with identical, deterministic results.",
+        result: "Exact match, twice",
+      },
+    ],
+  },
+  {
+    id: "model-validation",
+    label: "Model Validation",
+    title: "Models judged against honest baselines",
+    summary:
+      "A model score means little alone, so each one is reported against the simple baseline it has to beat — with limitations stated.",
+    evidence: [
+      {
+        title: "Forecast holdout — Sales Forecasting",
+        detail:
+          "Trend-plus-seasonality model backtested on a 6-month holdout: 3.90% MAPE against 5.85% for a seasonal-naive baseline.",
+        result: "Beats baseline",
+      },
+      {
+        title: "Attrition model — HR Analytics",
+        detail:
+          "Logistic regression at ROC-AUC 0.807, reported alongside the majority-class baseline and the model's limitations rather than accuracy alone.",
+        result: "ROC-AUC 0.807",
+      },
+      {
+        title: "Credit-risk model — Bank Loan Default",
+        detail:
+          "Logistic regression at ROC-AUC 0.803 with demographic fields excluded on fairness grounds and a cost-sensitive decision threshold.",
+        result: "ROC-AUC 0.803",
+      },
+      {
+        title: "Unreliable channel excluded — Marketing ROI",
+        detail:
+          "A channel showing an extreme marginal return on too little spend share was flagged as unreliable and excluded from the budget recommendations.",
+        result: "Flagged & excluded",
+      },
+    ],
+  },
+  {
+    id: "streaming",
+    label: "Streaming & Recovery",
+    title: "Exactly-once accounting under restarts",
+    summary:
+      "Streaming pipelines are checked the hard way: stop them, restart them, and account for every event.",
+    evidence: [
+      {
+        title: "Transaction reconciliation — Real-Time Pipeline",
+        detail:
+          "All 26,540 financial transaction events through Kafka and PySpark Structured Streaming were reconciled in the partitioned S3 lake.",
+        result: "100% · zero loss",
+      },
+      {
+        title: "Restart recovery",
+        detail:
+          "Producer restarts were tested with event-time watermarking for late-arriving data, verifying clean recovery without duplicates corrupting totals.",
+        result: "Clean recovery",
+      },
+    ],
+  },
 ];
 
 export const contact = {
