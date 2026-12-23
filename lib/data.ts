@@ -32,7 +32,7 @@ export const hero = {
   heading: "Data Analyst & Data Engineer",
   description:
     "I build reliable data pipelines and turn the data they deliver into dashboards, models and decisions — SQL and Python at the core, from raw ingestion to a stakeholder-ready view.",
-  meta: ["Hyderabad, India", "BTech CSE, KL University · 2026", "GPA 8.12"],
+  meta: ["Hyderabad, India", "BTech CSE, KL University · 2026"],
 };
 
 export interface Capability {
@@ -455,7 +455,6 @@ export const education = {
   field: "Computer Science and Engineering",
   school: "KL University",
   years: "2022 – 2026",
-  gpa: "GPA 8.12",
 };
 
 export const certifications = [

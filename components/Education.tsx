@@ -38,9 +38,6 @@ export default function Education() {
           <p className="mt-2 text-muted">
             {education.school} · {education.years}
           </p>
-          <p className="mt-4 inline-flex rounded-full border border-lineteal bg-tealsoft px-3.5 py-1.5 text-sm font-bold text-tealdeep">
-            {education.gpa}
-          </p>
         </motion.article>
 
         <motion.article

@@ -71,9 +71,6 @@ export default function Hero() {
               <GraduationCap className="h-4 w-4 text-teal" aria-hidden="true" />
               {hero.meta[1]}
             </li>
-            <li className="inline-flex items-center rounded-full border border-lineteal bg-tealsoft px-3.5 py-1.5 text-sm font-semibold text-tealdeep">
-              {hero.meta[2]}
-            </li>
           </ul>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
